@@ -316,6 +316,12 @@ export default {
     } catch (e) {
       console.log('error', e.message); return json({ ok: false, error: 'Error del servidor' }, 500);
     }
+    // La firma de mail queda online (los correos usan su logo) pero fuera de los buscadores
+    if (url.pathname === '/firma' || url.pathname === '/firma.html') {
+      const r = await env.ASSETS.fetch(request);
+      const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex, nofollow');
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     return env.ASSETS.fetch(request);
   },
 };
