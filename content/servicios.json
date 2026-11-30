@@ -1,0 +1,101 @@
+{
+  "servicios": [
+    {
+      "id": "fotos-de-comida-con-ia",
+      "titulo_seo": "Fotos de comida con IA para restaurantes | Porra",
+      "titulo": "Fotos de comida y bebida con IA",
+      "bajada": "Para restaurantes, bares, hoteles y marcas de alimentos.",
+      "meta": "Fotos de platos, tragos y salones producidas con IA bajo dirección de arte. Contenido semanal para redes, delivery y menú, con identidad propia.",
+      "intro": "Producimos fotos de platos, tragos, salones y momentos de marca con IA, guiadas por dirección de arte senior. Cada marca tiene su propia regla visual, para que todo el contenido se reconozca como suyo, semana a semana.",
+      "incluye": [
+        "Fotos de platos y bebidas para redes, delivery y menú",
+        "Escenas de salón, brunch, noches y fechas especiales",
+        "Una regla visual por marca: luz, encuadre, color y estilo",
+        "Adaptaciones para cada formato: feed, historias, apps y pantallas"
+      ],
+      "casos": ["miami-restaurants", "donatella", "salty-flame", "cerveza-cordoba"],
+      "faq": [
+        ["¿Trabajan con restaurantes fuera de Argentina?", "Sí. Producimos contenido semanal para restaurantes de Miami y trabajamos con marcas de Argentina, México y Estados Unidos."],
+        ["¿Ustedes publican el contenido?", "No. Entregamos los archivos finales listos para usar. La publicación y la pauta quedan del lado de la marca."]
+      ]
+    },
+    {
+      "id": "video-con-ia-para-marcas",
+      "titulo_seo": "Video y reels con IA para marcas | Porra",
+      "titulo": "Video y reels con IA",
+      "bajada": "Videos de marca, reels y piezas de campaña producidos con IA.",
+      "meta": "Videos de marca, reels y piezas de campaña producidos con IA bajo dirección creativa senior. De la idea a la edición final, listos para redes y pauta.",
+      "intro": "Hacemos videos de marca, reels y piezas de campaña con IA, desde la idea hasta la edición final. La dirección creativa define el tono y el estilo; la producción con IA nos permite hacer más versiones, con agilidad.",
+      "incluye": [
+        "Videos de marca y spots para redes y pauta",
+        "Reels y contenido vertical para Instagram y TikTok",
+        "Productos y escenas animados a partir de una imagen",
+        "Versiones por formato, duración y mercado"
+      ],
+      "casos": ["donatella", "salty-flame", "cerveza-cordoba", "roota"],
+      "faq": [
+        ["¿En qué formatos entregan?", "En los que necesite cada canal: vertical para reels e historias, horizontal o cuadrado para pauta y pantallas, con las duraciones que pida el plan de medios."],
+        ["¿Ustedes publican el contenido?", "No. Entregamos los archivos finales listos para usar. La publicación y la pauta quedan del lado de la marca."]
+      ]
+    },
+    {
+      "id": "fotografia-de-producto-con-ia",
+      "titulo_seo": "Fotografía de producto con IA | Porra",
+      "titulo": "Fotografía de producto con IA",
+      "bajada": "Key visuals, packaging y escenas de producto para consumo masivo.",
+      "meta": "Fotografía de producto y key visuals con IA a partir del producto real. Escenas, packaging y piezas de campaña para consumo masivo y retail.",
+      "intro": "Creamos fotos de producto, key visuals y escenas de campaña con IA a partir del producto real: la foto, el pack o la etiqueta. Así la marca puede mostrar su producto en cualquier escenario sin armar una producción para cada pieza.",
+      "incluye": [
+        "Fotos de producto para ecommerce, redes y punto de venta",
+        "Key visuals para promociones y lanzamientos",
+        "Packaging y sistemas de empaques",
+        "Escenas y ambientaciones para cada campaña"
+      ],
+      "casos": ["roota", "totis", "pollito-go", "up-si-vale"],
+      "faq": [
+        ["¿Qué necesitan de nuestro producto?", "Para empezar alcanza con fotos del producto o el arte del pack. En el caso Roota, las escenas se generaron a partir de la etiqueta real."],
+        ["¿Ustedes publican el contenido?", "No. Entregamos los archivos finales listos para usar. La publicación y la pauta quedan del lado de la marca."]
+      ]
+    },
+    {
+      "id": "imagenes-real-estate-con-ia",
+      "titulo_seo": "Imágenes con IA para real estate | Porra",
+      "titulo": "Imagen con IA para real estate",
+      "bajada": "Branding e imagen para vender un proyecto antes de la obra.",
+      "meta": "Branding de proyectos, dirección creativa e imagen con IA para la preventa y comercialización de desarrollos residenciales.",
+      "intro": "Una desarrolladora necesita vender antes de tener obra, y para eso necesita imagen. Hacemos el branding del proyecto, la dirección creativa y las imágenes con IA para la preventa y la comercialización.",
+      "incluye": [
+        "Marca propia para cada desarrollo",
+        "Imágenes de ambientes, amenities y estilo de vida",
+        "Piezas para preventa: redes, folletos, vía pública y sala de ventas",
+        "Campañas por etapa: lanzamiento, preventa y comercialización"
+      ],
+      "casos": ["real-estate", "ena"],
+      "faq": [
+        ["¿Sirve si el proyecto todavía no tiene obra?", "Sí, para eso está pensado: la marca y las imágenes acompañan la preventa, antes de que exista la obra."],
+        ["¿Ustedes publican el contenido?", "No. Entregamos los archivos finales listos para usar. La publicación y la pauta quedan del lado de la marca."]
+      ]
+    }
+  ],
+  "comun": {
+    "proceso": [
+      ["Idea y dirección", "Entendemos la marca y el objetivo, y definimos la idea y la regla visual."],
+      ["Producción con IA", "Producimos imagen y video con IA, con dirección de arte en cada pieza."],
+      ["Entrega", "Recibís los archivos finales, listos para cada canal."]
+    ],
+    "faq_inicio": ["¿Cómo empezamos?", "Con una llamada de diagnóstico: vemos tu marca, qué piezas necesitás y armamos el plan."]
+  },
+  "plan": {
+    "titulo_seo": "Llamada de diagnóstico · Armemos tu plan | Porra",
+    "titulo": "Armemos el plan de tu marca",
+    "bajada": "Una llamada de diagnóstico, sin compromiso.",
+    "meta": "Agendá una llamada de diagnóstico con Porra: vemos tu marca, qué piezas necesitás y cómo producirlas con IA.",
+    "intro": "En una llamada corta entendemos tu marca y lo que querés lograr. Después te proponemos qué piezas conviene producir y cómo hacerlas con IA.",
+    "puntos": [
+      ["Tu marca y el objetivo", "Qué vendés, a quién y qué tiene que pasar con la comunicación."],
+      ["Qué conviene producir", "Fotos, video, campaña o contenido para redes, según el canal y el momento."],
+      ["Tiempos y presupuesto", "Cómo lo resolvemos, en qué plazos y un rango de inversión."]
+    ],
+    "casos": ["lollapalooza", "donatella", "roota"]
+  }
+}

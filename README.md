@@ -35,6 +35,10 @@ porra-web/
 - **404 real:** las direcciones que no existen muestran `public/404.html` con código 404 (`wrangler.jsonc` → `not_found_handling: "404-page"`).
 - **Imágenes nuevas:** después de sumarlas, correr `python3 src/optimizar_imagenes.py` (necesita Pillow). Crea el `.webp` liviano y actualiza `src/img_dims.json`. Si no se corre, la web usa el original y funciona igual, solo que más pesada.
 - El nombre del director creativo figura solo en los datos para buscadores (schema y llms.txt), no en la página. Está en `PERSONA`, en `src/paginas.py`.
+- **Páginas de servicio** en `porra.studio/servicios/<servicio>` y **llamada de diagnóstico** en `porra.studio/plan` (el CTA "PLAN" de Instagram y TikTok). Los textos están en `content/servicios.json`: título para Google, bajada, qué incluye, casos que se muestran y preguntas frecuentes. `/plan` no se indexa; es para mandar por DM.
+- Links para responder DMs: `https://porra.studio/plan?utm_source=ig&utm_medium=dm` y `https://porra.studio/plan?utm_source=tiktok&utm_medium=dm`. En el CRM entran con tipo "PLAN · llamada de diagnóstico" y canal "dm ig" o "dm tiktok".
+- El CRM guarda el origen como `source / medium / campaign / content` (UTM) o el referrer. Convención: `ig/social`, `tiktok/social`, `linkedin/social`, `behance/social`, `mail/firma`, y `…/dm` para los DMs.
+- `/admin` bloquea una IP después de 5 contraseñas incorrectas en 15 minutos.
 
 ---
 

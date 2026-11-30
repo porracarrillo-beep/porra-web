@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 
 # Si un archivo de textos quedó mal escrito, avisar en castellano y no publicar
-for _name in ('home.json', 'casos-ia.json'):
+for _name in ('home.json', 'casos-ia.json', 'servicios.json'):
     try:
         with open(os.path.join(ROOT, 'content', _name), encoding='utf-8') as _f:
             json.load(_f)
@@ -108,6 +108,21 @@ for i, c in enumerate(ORDER):
     with open(os.path.join(out, f'{c}.html'), 'w', encoding='utf-8') as f:
         f.write(page)
 print('ok · public/trabajos/', len(ORDER), 'páginas de caso')
+
+# Páginas de servicio (/servicios/<id>) y llamada de diagnóstico (/plan), desde content/servicios.json
+sv_out = os.path.join(ROOT, 'public', 'servicios')
+shutil.rmtree(sv_out, ignore_errors=True)
+os.makedirs(sv_out)
+for sv in paginas.SV['servicios']:
+    for cid in sv['casos']:
+        if cid not in INFO:
+            print(f'ERROR en content/servicios.json: el caso "{cid}" de "{sv["titulo"]}" no está en orden_de_casos')
+            sys.exit(1)
+    with open(os.path.join(sv_out, f'{sv["id"]}.html'), 'w', encoding='utf-8') as f:
+        f.write(paginas.pagina_servicio(sv, INFO, SITE))
+with open(os.path.join(ROOT, 'public', 'plan.html'), 'w', encoding='utf-8') as f:
+    f.write(paginas.pagina_plan(INFO, SITE))
+print('ok · public/servicios/', len(paginas.SV['servicios']), 'páginas de servicio · plan.html')
 
 with open(os.path.join(ROOT, 'public', 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write(paginas.sitemap(SITE, ORDER))

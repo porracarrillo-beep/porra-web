@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PORRA · Estudio de dirección creativa y producción visual con IA · Buenos Aires</title>
-<meta name="description" content="Estudio de dirección creativa y producción visual con IA en Buenos Aires. Campañas, imágenes y videos para marcas de gastronomía, consumo y real estate, con agilidad y una identidad consistente.">
+<title>PORRA · Estudio creativo con IA en Buenos Aires</title>
+<meta name="description" content="Dirección creativa y producción visual con IA. Campañas, imágenes y video para gastronomía, real estate y marcas, desde Buenos Aires.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -27,7 +27,7 @@ body{background:var(--bg);color:var(--fg);font-family:"Inter Tight",Helvetica,Ar
 body.locked{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
-.svcw{margin-top:clamp(28px,4vw,48px)}.svcw .lbl{margin-bottom:14px}.studio .svcw h2.lbl{font-size:12px;letter-spacing:.12em;line-height:1.45;font-weight:500}.svc{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.svc h3{font:inherit;color:inherit}.svc li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:#cfcfca}
+.svcw{margin-top:clamp(28px,4vw,48px)}.svcw .lbl{margin-bottom:14px}.studio .svcw h2.lbl{font-size:12px;letter-spacing:.12em;line-height:1.45;font-weight:500}.svc{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.svc h3{font:inherit;color:inherit}.svc a{color:inherit;text-decoration:none}.svc a:hover{color:var(--acc,#00d9ff)}.svc li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:#cfcfca}
 .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:500}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:500;transition:background .2s,color .2s,border-color .2s;backdrop-filter:blur(6px)}
 .pill:hover{background:#fff;color:#000;border-color:#fff}
@@ -252,7 +252,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
       <div class="step"><span class="n">02</span><div><b>Producción con IA</b><p>Imagen y video con un flujo propio, con selección, consistencia y retoque bajo dirección de arte.</p></div></div>
       <div class="step"><span class="n">03</span><div><b>Entrega lista</b><p>Archivos finales para pauta, redes, punto de venta o impresión. La publicación queda del lado de la marca.</p></div></div>
     </div>
-    <div class="svcw"><h2 class="lbl">Servicios</h2><ul class="svc"><li><h3>Fotografía de producto con IA</h3></li><li><h3>Fotos de comida y bebida con IA</h3></li><li><h3>Video y reels con IA</h3></li><li><h3>Contenido para redes de restaurantes</h3></li><li><h3>Key visuals y campañas</h3></li><li><h3>Imagen para real estate</h3></li><li><h3>Packaging y branding</h3></li></ul></div>
+    <div class="svcw"><h2 class="lbl">Servicios</h2><ul class="svc"><li><h3><a href="/servicios/fotografia-de-producto-con-ia">Fotografía de producto con IA</a></h3></li><li><h3><a href="/servicios/fotos-de-comida-con-ia">Fotos de comida y bebida con IA</a></h3></li><li><h3><a href="/servicios/video-con-ia-para-marcas">Video y reels con IA</a></h3></li><li><h3><a href="/servicios/fotos-de-comida-con-ia">Contenido para redes de restaurantes</a></h3></li><li><h3>Key visuals y campañas</h3></li><li><h3><a href="/servicios/imagenes-real-estate-con-ia">Imagen para real estate</a></h3></li><li><h3>Packaging y branding</h3></li></ul></div>
   </section>
 
   <section class="contact" id="contacto">
@@ -278,6 +278,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
         <a class="pill" href="https://www.behance.net/JoseCarrillo" target="_blank" rel="noopener">Behance ↗</a>
         <a class="pill" href="https://www.linkedin.com/in/josecarrilloporraia" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="pill" href="https://www.instagram.com/porra_ia/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a class="pill" href="https://www.tiktok.com/@www.porra.studio" target="_blank" rel="noopener">TikTok ↗</a>
       </div>
     </div>
   </section>
@@ -413,7 +414,7 @@ if(location.hash.startsWith('#caso-')) route();
   const seen=()=>{try{return JSON.parse(sessionStorage.getItem(KEY)||'[]')}catch(e){return[]}};
   const track=()=>{const m=location.hash.match(/^#caso-(.+)$/);if(!m)return;const t=(typeof TITLES!=='undefined'&&TITLES[m[1]])||m[1];const s=seen();if(!s.includes(t)){s.push(t);try{sessionStorage.setItem(KEY,JSON.stringify(s.slice(-20)))}catch(e){}}};
   addEventListener('hashchange',track);track();
-  try{if(!sessionStorage.getItem('porra_origen')){const u=new URLSearchParams(location.search);sessionStorage.setItem('porra_origen',[u.get('utm_source'),u.get('utm_medium'),u.get('utm_campaign')].filter(Boolean).join(' / ')||document.referrer||'directo')}}catch(e){}
+  try{if(!sessionStorage.getItem('porra_origen')){const u=new URLSearchParams(location.search);sessionStorage.setItem('porra_origen',['utm_source','utm_medium','utm_campaign','utm_content'].map(k=>u.get(k)).filter(Boolean).join(' / ')||document.referrer||'directo')}}catch(e){}
   const f=document.getElementById('leadForm');if(!f)return;
   const msg=document.getElementById('leadMsg'),btn=f.querySelector('button');
   f.addEventListener('submit',async e=>{e.preventDefault();
@@ -423,7 +424,7 @@ if(location.hash.startsWith('#caso-')) route();
     btn.disabled=true;msg.className='';msg.textContent='Enviando…';
     try{const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
       if(!r.ok||!j.ok)throw new Error(j.error||'Error');
-      f.reset();msg.className='ok';msg.textContent='¡Gracias! Recibí tu consulta y te escribo a la brevedad.';}
+      f.reset();msg.className='ok';msg.textContent='¡Gracias! Recibimos tu consulta y te escribimos a la brevedad.';}
     catch(err){msg.className='err';msg.innerHTML='No se pudo enviar. Escribinos a <a href="mailto:hola@porra.studio" style="text-decoration:underline">hola@porra.studio</a>.';}
     btn.disabled=false;});
 })();

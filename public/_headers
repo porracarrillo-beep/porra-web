@@ -1,0 +1,5 @@
+# La firma de mail queda online (la usan los correos) pero fuera de los buscadores
+/firma.html
+  X-Robots-Tag: noindex, nofollow
+/plan
+  X-Robots-Tag: noindex, follow

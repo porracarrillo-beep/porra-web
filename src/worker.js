@@ -34,6 +34,7 @@ async function db(env) {
     const have = new Set(results.map(r => r.name));
     for (const [k, t] of Object.entries(EXTRA)) if (!have.has(k)) await env.DB.prepare(`ALTER TABLE leads ADD COLUMN ${k} ${t}`).run();
     await env.DB.prepare(PROP_SCHEMA).run();
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS login_fallos (ip TEXT, at TEXT)').run();
     schemaReady = true;
   }
   return env.DB;
@@ -71,14 +72,24 @@ button{width:100%;padding:12px;border:0;border-radius:999px;background:#111;colo
 ${error ? `<div class="err">${error}</div>` : ''}<button type="submit">Ingresar</button></form></body></html>`,
   { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 
+// Freno a la fuerza bruta: 5 intentos fallidos por IP cada 15 minutos
+const MAX_FALLOS = 5, VENTANA_MS = 15 * 60e3;
 async function login(request, env) {
   if (!env.ADMIN_PASSWORD) return loginPage('Falta configurar la contraseña del panel en Cloudflare.', 503);
+  const D = await db(env);
+  const ip = request.headers.get('cf-connecting-ip') || 'sin-ip';
+  const desde = new Date(Date.now() - VENTANA_MS).toISOString();
+  const { n } = await D.prepare('SELECT COUNT(*) AS n FROM login_fallos WHERE ip=? AND at>?').bind(ip, desde).first();
+  if (n >= MAX_FALLOS) return loginPage('Demasiados intentos. Probá de nuevo en 15 minutos.', 429);
   let pw = '';
   try { pw = String((await request.formData()).get('password') || ''); } catch {}
   if (!safeEq(await sign(env, 'pw:' + pw), await sign(env, 'pw:' + env.ADMIN_PASSWORD))) {
+    await D.prepare('INSERT INTO login_fallos (ip, at) VALUES (?, ?)').bind(ip, new Date().toISOString()).run();
+    await D.prepare('DELETE FROM login_fallos WHERE at<?').bind(new Date(Date.now() - 864e5).toISOString()).run();
     await new Promise(r => setTimeout(r, 800));
     return loginPage('Contraseña incorrecta.', 401);
   }
+  await D.prepare('DELETE FROM login_fallos WHERE ip=?').bind(ip).run();
   const exp = String(Date.now() + 30 * 864e5);
   return new Response(null, { status: 303, headers: { location: '/admin', 'cache-control': 'no-store',
     'set-cookie': `${COOKIE}=${exp}.${await sign(env, exp)}; Path=/admin; Max-Age=2592000; HttpOnly; Secure; SameSite=Strict` } });
@@ -125,7 +136,7 @@ async function propuestaPublica(request, env, ctx, url) {
     let b; try { b = await request.json(); } catch { return json({ ok: false, error: 'Formato inválido' }, 400); }
     if (b.web) return json({ ok: true });
     const r = { nombre: clip(b.nombre, 120), contacto: clip(b.contacto, 160), mensaje: clip(b.mensaje, 3000) };
-    if (!r.nombre || !r.contacto) return json({ ok: false, error: 'Dejame tu nombre y un contacto' }, 400);
+    if (!r.nombre || !r.contacto) return json({ ok: false, error: 'Dejanos tu nombre y un contacto' }, 400);
     const txt = `${now.slice(0, 16).replace('T', ' ')} · ${r.nombre} (${r.contacto}): ${r.mensaje || '-'}`;
     await D.prepare('UPDATE propuestas SET respuesta=COALESCE(respuesta,\'\')||?, respondida_at=? WHERE id=?').bind(txt + '\n', now, p.id).run();
     if (lead) {
@@ -191,11 +202,12 @@ async function notify(env, lead, id) {
   const lines = [
     `Nueva consulta #${id} desde porra.studio`, '',
     `Nombre: ${lead.nombre}`, `Email: ${lead.email}`, `Empresa: ${lead.empresa || '-'}`, `Teléfono: ${lead.telefono || '-'}`,
-    `Tipo de proyecto: ${lead.tipo || '-'}`, `Presupuesto: ${lead.presupuesto || '-'}`, '', 'Mensaje:', lead.mensaje || '-', '',
-    `Casos que miró: ${lead.casos_vistos || '-'}`, `Origen: ${lead.origen || '-'} · País: ${lead.pais || '-'}`, '',
+    `Tipo de proyecto: ${lead.tipo || '-'}`, `Presupuesto: ${lead.presupuesto || '-'}`, `Instagram / web: ${lead.instagram || '-'}`,
+    '', 'Mensaje:', lead.mensaje || '-', '',
+    `Casos que miró: ${lead.casos_vistos || '-'}`, `Origen: ${lead.origen || '-'} · Canal: ${lead.canal || '-'} · País: ${lead.pais || '-'}`, '',
     'Ver en el CRM: https://porra.studio/admin',
   ];
-  const subject = `Nueva consulta: ${lead.nombre}${lead.empresa ? ' · ' + lead.empresa : ''}`;
+  const subject = `${/^PLAN/.test(lead.tipo || '') ? 'PLAN · llamada' : 'Nueva consulta'}: ${lead.nombre}${lead.empresa ? ' · ' + lead.empresa : ''}`;
   const enc = s => '=?UTF-8?B?' + btoa(unescape(encodeURIComponent(s))) + '?=';
   const raw = [
     `From: Porra CRM <${from}>`, `To: ${to}`, `Reply-To: ${lead.email}`, `Subject: ${enc(subject)}`,
@@ -214,15 +226,16 @@ async function newLead(request, env, ctx) {
     nombre: clip(b.nombre, 120), email: clip(b.email, 160), empresa: clip(b.empresa, 160), telefono: clip(b.telefono, 60),
     tipo: clip(b.tipo, 80), presupuesto: clip(b.presupuesto, 80), mensaje: clip(b.mensaje, 4000),
     origen: clip(b.origen, 300), pagina: clip(b.pagina, 300), casos_vistos: clip(b.casos_vistos, 600),
+    instagram: clip(b.instagram, 160), canal: clip(b.canal, 40) || 'web',
     referrer: clip(request.headers.get('referer'), 300),
     pais: clip(request.cf && request.cf.country, 8), idioma: clip(request.headers.get('accept-language'), 40),
   };
   if (!lead.nombre || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return json({ ok: false, error: 'Completá nombre y un mail válido' }, 400);
   const now = new Date().toISOString();
-  const r = await (await db(env)).prepare(`INSERT INTO leads (created_at,nombre,email,empresa,telefono,tipo,presupuesto,mensaje,origen,pagina,casos_vistos,referrer,pais,idioma,etapa,fuente,updated_at)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?, 'nuevo', 'web', ?)`)
+  const r = await (await db(env)).prepare(`INSERT INTO leads (created_at,nombre,email,empresa,telefono,tipo,presupuesto,mensaje,origen,pagina,casos_vistos,referrer,pais,idioma,instagram,canal,etapa,fuente,updated_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, 'nuevo', 'web', ?)`)
     .bind(now, lead.nombre, lead.email, lead.empresa, lead.telefono, lead.tipo, lead.presupuesto, lead.mensaje,
-          lead.origen, lead.pagina, lead.casos_vistos, lead.referrer, lead.pais, lead.idioma, now).run();
+          lead.origen, lead.pagina, lead.casos_vistos, lead.referrer, lead.pais, lead.idioma, lead.instagram, lead.canal, now).run();
   const id = r.meta && r.meta.last_row_id;
   ctx.waitUntil(notify(env, lead, id));
   return json({ ok: true, id });
@@ -301,7 +314,7 @@ export default {
       if (url.pathname.startsWith('/p/')) return await propuestaPublica(request, env, ctx, url);
       if (url.pathname.startsWith('/_crm/')) return new Response('No encontrado', { status: 404 });
     } catch (e) {
-      return json({ ok: false, error: 'Error del servidor', detail: e.message }, 500);
+      console.log('error', e.message); return json({ ok: false, error: 'Error del servidor' }, 500);
     }
     return env.ASSETS.fetch(request);
   },
