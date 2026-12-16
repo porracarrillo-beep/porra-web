@@ -215,7 +215,7 @@
       "filtro": "ia",
       "proporcion": 1.78,
       "caso": "cerveza-cordoba",
-      "video": "assets/ia/cordoba-clip.mp4",
+      "video": "assets/ia/cordoba-clip.mp4?v=2",
       "video_completo": "assets/ia/cerveza-cordoba.jpg",
       "descripcion": "Campaña de territorio y piezas de trade. Producción con IA.",
       "tipo": "media",
