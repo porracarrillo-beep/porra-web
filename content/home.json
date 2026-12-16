@@ -57,7 +57,8 @@
   "tarjetas_home": [
     {
       "titulo": "Spot de farmacia con IA",
-      "bajada": "Ardent · seis productos de venta libre · 44 s",
+      "titulo_tarjeta": "Farmacias / Laboratorios",
+      "bajada": "Spot de venta libre con IA · 44 s",
       "categoria": "Caso · Video IA",
       "filtro": "ia",
       "proporcion": 1.78,
