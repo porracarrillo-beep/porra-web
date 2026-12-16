@@ -56,29 +56,6 @@
   },
   "tarjetas_home": [
     {
-      "titulo": "Spot de farmacia con IA",
-      "titulo_tarjeta": "Farmacias / Laboratorios",
-      "bajada": "Spot de venta libre con IA · 44 s",
-      "categoria": "Caso · Video IA",
-      "filtro": "ia",
-      "proporcion": 1.78,
-      "caso": "spot-farmacia",
-      "video": "assets/cases/spot-farmacia/spot-thumb.mp4",
-      "imagen": "assets/cases/spot-farmacia/hero.jpg",
-      "tipo": "media",
-      "pais": "Argentina",
-      "meta": "Spot de farmacia de venta libre hecho con IA: casting, ciencia en 3D, packaging y montaje para un laboratorio ficticio. Demo para pitch de Porra, estudio en Buenos Aires.",
-      "descripcion": "Un spot de venta libre completo producido con IA: casting de nueve personajes, ciencia en 3D, seis productos en un mismo sistema de marca, master 16:9 y reel 9:16. Demo realizada para pitch, con productos de referencia.",
-      "ficha": {
-        "Proyecto": "Demo para pitch · productos de referencia",
-        "Rubro": "Salud · Venta libre",
-        "Formatos": "Spot 16:9 · Reel 9:16 · 44 s",
-        "Alcance": "Guion, casting, packaging, video con IA, montaje y sonido",
-        "Estudio": "Porra",
-        "Año": "2026"
-      }
-    },
-    {
       "titulo": "Coca-Cola × Lollapalooza",
       "bajada": "Stand oficial 2023 · dos mundos en 100 m²",
       "categoria": "Caso · Experiencia",
@@ -149,6 +126,29 @@
         "Cliente": "Donatella Boutique Hotel & Restaurant",
         "Ubicación": "Collins Avenue, Miami Beach",
         "Alcance": "Dirección creativa, dirección de arte, producción de imagen y video con IA",
+        "Estudio": "Porra",
+        "Año": "2026"
+      }
+    },
+    {
+      "titulo": "Spot de farmacia con IA",
+      "titulo_tarjeta": "Farmacias / Laboratorios",
+      "bajada": "Spot de venta libre con IA · 44 s",
+      "categoria": "Caso · Video IA",
+      "filtro": "ia",
+      "proporcion": 1.78,
+      "caso": "spot-farmacia",
+      "video": "assets/cases/spot-farmacia/spot-thumb.mp4",
+      "imagen": "assets/cases/spot-farmacia/hero.jpg",
+      "tipo": "media",
+      "pais": "Argentina",
+      "meta": "Spot de farmacia de venta libre hecho con IA: casting, ciencia en 3D, packaging y montaje para un laboratorio ficticio. Demo para pitch de Porra, estudio en Buenos Aires.",
+      "descripcion": "Un spot de venta libre completo producido con IA: casting de nueve personajes, ciencia en 3D, seis productos en un mismo sistema de marca, master 16:9 y reel 9:16. Demo realizada para pitch, con productos de referencia.",
+      "ficha": {
+        "Proyecto": "Demo para pitch · productos de referencia",
+        "Rubro": "Salud · Venta libre",
+        "Formatos": "Spot 16:9 · Reel 9:16 · 44 s",
+        "Alcance": "Guion, casting, packaging, video con IA, montaje y sonido",
         "Estudio": "Porra",
         "Año": "2026"
       }
