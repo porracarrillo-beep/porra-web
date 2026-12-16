@@ -56,7 +56,8 @@ header .right{display:flex;justify-content:flex-end;gap:8px}
 .hero .foot{position:absolute;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#fff;font-size:14px}
 .hero .foot p{max-width:74ch;color:rgba(255,255,255,.85);font-size:15px;line-height:1.45}
 .hero .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);width:0}
-.hero .sw{display:flex;gap:8px}
+.hero .sw{display:flex;gap:8px;flex-wrap:wrap}
+.pill.nuevo{color:#000;text-decoration:none}.pill.nuevo i{width:7px;height:7px;border-radius:50%;background:#e2231a;display:inline-block;animation:blink 1.6s infinite}
 
 /* gallery */
 /* grilla minimalista (v6) */
@@ -197,7 +198,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   .hero{height:86svh}
   .hero .foot{flex-direction:column;align-items:flex-start;gap:14px}
   .hero .foot p{font-size:13px;line-height:1.4}
-  .hero .big{bottom:200px}
+  .hero .big{bottom:250px}
   .studio{grid-template-columns:1fr}
   #menu{grid-template-columns:1fr}
   #menu .pv{display:none}
@@ -230,7 +231,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="big"><h1><span class="who">Estudio de dirección creativa y producción visual con IA</span><span>Más posibilidades</span><span>para grandes ideas</span></h1></div>
     <div class="foot">
       <p>Transformamos lo que hace única a tu marca en campañas, imágenes y videos que captan la atención. Combinamos concepto, dirección de arte y producción con IA para llevar cada idea a más formatos, con agilidad y una identidad consistente.</p>
-      <div class="sw"><button class="pill solid" data-reel="1">▶ Reel video IA</button><button class="pill" data-reel="0">▶ Reel imagen IA</button></div>
+      <div class="sw"><a class="pill solid nuevo" href="#caso-spot-farmacia"><i></i>Nuevo · Spot de farmacia con IA</a><button class="pill" data-reel="1">▶ Reel video IA</button><button class="pill" data-reel="0">▶ Reel imagen IA</button></div>
     </div>
     <div class="bar" id="heroBar"></div>
   </section>
@@ -359,7 +360,7 @@ render();
 
 /* menu */
 const menu=$('#menu');
-const MI=[['Reel','#reel','assets/reels/hero-poster-card.webp',''],['Trabajos','#trabajos','assets/lolla/r01-card.webp',WORKS.length],['Lollapalooza','#caso-lollapalooza','assets/lolla/r13-card.webp','Caso'],['VUSE','#caso-vuse','assets/vuse/06-card.webp','Caso'],['Estudio','#estudio','assets/ia/donatella-poster-card.webp',''],['Contacto','#contacto','assets/ia/up-si-vale-card.webp','']];
+const MI=[['Reel','#reel','assets/reels/hero-poster-card.webp',''],['Spot farmacia','#caso-spot-farmacia','assets/cases/spot-farmacia/hero-card.webp','Nuevo'],['Trabajos','#trabajos','assets/lolla/r01-card.webp',WORKS.length],['Lollapalooza','#caso-lollapalooza','assets/lolla/r13-card.webp','Caso'],['VUSE','#caso-vuse','assets/vuse/06-card.webp','Caso'],['Estudio','#estudio','assets/ia/donatella-poster-card.webp',''],['Contacto','#contacto','assets/ia/up-si-vale-card.webp','']];
 $('#menuNav').innerHTML=MI.map((m,i)=>`<a href="${m[1]}" data-i="${i}">${m[0]}${m[3]!==''?`<small>${m[3]}</small>`:''}</a>`).join('');
 $('#menuPv').innerHTML=MI.map((m,i)=>`<img src="${m[2]}" alt="${m[0]} · Porra" loading="lazy" data-i="${i}" ${i===0?'class="on"':''}>`).join('');
 document.querySelectorAll('#menuNav a').forEach(a=>{

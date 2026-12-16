@@ -469,3 +469,84 @@ CASES['roota'] = dict(light=True, acc='#3f7d4f', plates=[
  *jrows([_r('06a',2400,2996),_r('06b',2400,2995)]),
  closing([('Cliente','Roota · cliente directo'),('Dirección creativa y de arte','Porra'),('Producción','Imagen y video con IA'),('Año','2026')]),
 ])
+
+
+# ---------------------------------------------------------------- SPOT DE FARMACIA CON IA (Ardent · demo para pitch)
+F = 'assets/cases/spot-farmacia/'
+def _f(n): return [F + n + '.jpg', 2400, 1340]
+
+def _sf_spot():
+    return P('1920/1080', f'<video class="cover" src="{F}spot-16x9.mp4" poster="{F}spot-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>')
+
+def _sf_caras():
+    gente = [('tomas', 'Tomás, 6'), ('sofia', 'Sofía, 30'), ('lucia', 'Lucía, 35'), ('mama', 'La mamá'), ('cientifica', 'La científica'),
+             ('martin', 'Martín, 45'), ('ana', 'Ana, 50'), ('pareja', 'Su pareja'), ('raul', 'Raúl')]
+    cells = ''.join(f'<figure style="min-width:0"><div style="aspect-ratio:3/4;overflow:hidden"><img class="cover" src="{F}cara-{n}.jpg" alt="" loading="lazy"></div>'
+                    f'<figcaption class="small" style="margin-top:calc(var(--u)*10)">{t}</figcaption></figure>' for n, t in gente)
+    return P('1400/330', f'<div class="abs" style="display:grid;grid-template-columns:repeat(9,1fr);gap:calc(var(--u)*14);padding:calc(var(--u)*22) calc(var(--u)*72)">{cells}</div>')
+
+def _sf_realismo():
+    reglas = [('01', 'Una sola luz motivada: la ventana, la pantalla, un velador.'),
+              ('02', 'Algo imperfecto: arrugas, desorden vivido, marcas de uso.'),
+              ('03', 'Un lugar específico: un edificio viejo de Buenos Aires, radiador, mate.'),
+              ('04', 'Un gesto a mitad de camino, nunca una pose de frente.'),
+              ('05', 'Lenguaje de rodaje real: lente, grano y luz de cine, no de estudio.')]
+    rr = ''.join(f'<div><span class="num">{a}</span>{b}</div>' for a, b in reglas)
+    return P('1400/770', cls='txt', inner=f'''
+<div class="lay" style="padding:calc(var(--u)*30) calc(var(--u)*72) calc(var(--u)*72)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*22)">
+    <figure><div style="aspect-ratio:2400/1340;overflow:hidden;filter:saturate(.85)"><img class="cover" src="{F}lucia-descartada.jpg" alt="" loading="lazy"></div>
+      <figcaption class="lbl" style="margin-top:calc(var(--u)*14)">Primera toma · descartada</figcaption></figure>
+    <figure><div style="aspect-ratio:2400/1340;overflow:hidden"><img class="cover" src="{F}lucia-1.jpg" alt="" loading="lazy"></div>
+      <figcaption class="lbl" style="margin-top:calc(var(--u)*14)"><b>Toma final</b></figcaption></figure>
+  </div>
+  <div class="cols" style="margin-top:calc(var(--u)*48);display:grid;grid-template-columns:1fr 2.4fr;gap:calc(var(--u)*64)">
+    <div><div class="h2">La perfección<br>delata.</div><p class="small" style="margin-top:calc(var(--u)*18)">La primera toma de Lucía parecía de banco de imágenes. La rehicimos con cinco reglas.</p></div>
+    <div class="req">{rr}</div>
+  </div>
+</div>''')
+
+def _sf_redes():
+    entregas = [('Spot', '16:9 · 44 s · 1080p'), ('Reel', '9:16 · 44 s · para Instagram y TikTok'), ('Casting', '9 personajes con hoja de referencia'),
+                ('Producto', '6 packs en un mismo sistema de marca'), ('Fotogramas', '22 planos clave aprobados antes del video'), ('Sonido', 'Montaje al pulso, diseño sonoro y mezcla')]
+    rows = ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in entregas)
+    return P('1400/900', cls='txt', inner=f'''
+<div class="pad lay" style="display:grid;grid-template-columns:calc(var(--u)*428) 1fr;gap:calc(var(--u)*96);height:100%">
+  <div style="overflow:hidden;min-height:0;background:#000;aspect-ratio:9/16"><video class="cover" src="{F}reel-9x16.mp4" poster="{F}reel-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
+  <div style="align-self:center">
+    <div class="lbl" style="margin-bottom:calc(var(--u)*28)">Entregables</div>
+    <div class="h2" style="margin-bottom:calc(var(--u)*36)">Un master, dos<br>formatos.</div>
+    <dl class="ficha">{rows}</dl>
+  </div>
+</div>''')
+
+CASES['spot-farmacia'] = dict(light=True, acc='#e2231a', plates=[
+ hero(F + 'hero.jpg', 'Caso 01 · Salud', 'Spot de farmacia<br>con IA', 'Ardent · seis productos de venta libre · 44 segundos', 'Salud · Video con IA', pos='center 40%'),
+ _sf_spot(),
+ statement('El proyecto', 'Un aviso de venta libre,<br>de punta a punta con IA.',
+   'Un spot de farmacia completo, del casting al packshot, producido con IA bajo dirección creativa. Inventamos un laboratorio, Ardent, con seis productos de venta libre, y contamos la categoría en tres actos: el problema, la ciencia y el alivio. Cada decisión apunta a que se vea como un aviso real del rubro: personas creíbles en lugares reconocibles, ciencia ilustrativa sin promesas, ningún médico en pantalla y la leyenda legal diseñada para leerse. Demo realizada para pitch, con productos de referencia.',
+   'A complete AI-produced over-the-counter pharmacy spot, from casting to packshot: a fictional lab, Ardent, with six products, told in three acts (the problem, the science, the relief). Demo made for pitching, with reference products.',
+   [('Proyecto', 'Demo para pitch · productos de referencia'), ('Rubro', 'Salud · Venta libre'), ('Laboratorio', 'Ardent (ficticio)'), ('Productos', 'Algenor · Ventrel · Flexo Lexs · Termik · Dermalis · Brío'),
+    ('Formatos', 'Spot 16:9 · Reel 9:16 · 44 s'), ('Alcance', 'Guion · Casting · Packaging · Video con IA · Montaje y sonido'), ('Año', '2026')]),
+ P('1400/170', band('<b>01</b> · Casting', 'Pacientes, no modelos. Nueve personas de 6 a más de 70 años, sin retoque.')),
+ _sf_caras(),
+ P('1400/170', band('<b>02</b> · Una historia, no 22 imágenes sueltas', 'Cada personaje conserva cara, pelo y vestuario. Frío en el problema, cálido en el alivio.')),
+ *jrows([_f('lucia-1'), _f('lucia-2')]),
+ *jrows([_f('tomas-1'), _f('tomas-2')]),
+ *jrows([_f('raul-1'), _f('raul-2')]),
+ *jrows([_f('sofia-1'), _f('sofia-2')]),
+ P('1400/170', band('<b>03</b> · La ciencia en 3D', 'Se muestra, no se promete. Rojo para la inflamación, azul para el alivio, sin rótulos.')),
+ *jrows([_f('rodilla-rojo'), _f('rodilla-azul')]),
+ *jrows([_f('estomago'), _f('neuronas')]),
+ P('1400/170', band('<b>04</b> · El producto', 'Seis productos, una sola familia: la misma marca madre y un color por producto.')),
+ full(F + 'packshot.jpg', '2400/1340'),
+ *jrows([_f('efervescente'), _f('blister'), _f('capsula')], target=4.5),
+ *jrows([_f('termik'), _f('brio'), _f('flexo-lexs')], target=4.5),
+ *jrows([_f('laboratorio'), _f('produccion')]),
+ P('1400/170', band('<b>05</b> · Realismo', 'Brillos, rayones y huellas sutiles: el producto y la gente tienen que parecer reales.')),
+ _sf_realismo(),
+ P('1400/170', band('<b>06</b> · Para redes', 'El mismo spot reencuadrado plano por plano para vertical, con textos dentro de la zona segura.')),
+ _sf_redes(),
+ closing([('Proyecto', 'Spot de farmacia con IA · Ardent'), ('Tipo', 'Demo realizada para pitch, con productos de referencia'), ('Dirección creativa y de arte', 'Porra'),
+          ('Producción', 'Imagen y video con IA, montaje, color y sonido'), ('Año', '2026')]),
+])

@@ -22,7 +22,7 @@ TODO = '--todo' in sys.argv
 # Fotos que se ven en el home (tarjetas, menú, poster del video): llevan además versión -card
 home = json.load(open(os.path.join(ROOT, 'content', 'home.json'), encoding='utf-8'))
 CARDS = {t['imagen'] for t in home['tarjetas_home'] if t.get('imagen')}
-CARDS |= {'assets/lolla/r13.jpg', 'assets/vuse/06.jpg', 'assets/ia/donatella-poster.jpg', 'assets/ia/up-si-vale.jpg', 'assets/reels/hero-poster.jpg'}
+CARDS |= {'assets/cases/spot-farmacia/hero.jpg', 'assets/lolla/r13.jpg', 'assets/vuse/06.jpg', 'assets/ia/donatella-poster.jpg', 'assets/ia/up-si-vale.jpg', 'assets/reels/hero-poster.jpg'}
 
 def guardar(im, dst, lado, calidad):
     im = im.copy()
